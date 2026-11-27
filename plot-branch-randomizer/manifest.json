@@ -1,0 +1,10 @@
+{
+  "display_name": "剧情分支随机注入（双剧情池）",
+  "loading_order": 50,
+  "js": "index.js",
+  "css": "style.css",
+  "author": "ChatGPT",
+  "version": "1.4.0",
+  "auto_update": false,
+  "generate_interceptor": "plotBranchRandomizerInterceptor"
+}

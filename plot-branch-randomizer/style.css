@@ -1,0 +1,56 @@
+.pbr-field{margin:.75em 0;display:flex;flex-direction:column;gap:.35em}
+#pbr-depth{max-width:7em}
+.pbr-pools{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+    gap:10px !important;
+    width:100% !important;
+    align-items:stretch !important;
+    margin:.85em 0 .5em !important;
+}
+.pbr-pool-card{
+    min-width:0 !important;
+    display:flex !important;
+    flex-direction:column !important;
+    gap:7px !important;
+    padding:8px !important;
+    border:1px solid var(--SmartThemeBorderColor,#777) !important;
+    border-radius:7px !important;
+    box-sizing:border-box !important;
+}
+.pbr-pool-heading{
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    gap:7px !important;
+    white-space:nowrap !important;
+    min-height:28px !important;
+}
+.pbr-pool-heading input{flex:0 0 auto !important;margin:0 !important}
+.pbr-pool-card textarea{
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:220px !important;
+    resize:vertical !important;
+    box-sizing:border-box !important;
+    font-family:var(--mainFontFamily,inherit) !important;
+    white-space:pre-wrap !important;
+}
+.pbr-hint{display:block;opacity:.82;line-height:1.45;margin:.35em 0 .75em}
+.pbr-actions{display:flex !important;flex-direction:row !important;align-items:stretch !important;gap:8px !important;width:100% !important;margin:.75em 0 !important}
+.pbr-actions > .menu_button{
+    display:flex !important;align-items:center !important;justify-content:center !important;
+    width:100% !important;min-width:0 !important;max-width:none !important;min-height:38px !important;
+    box-sizing:border-box !important;padding:7px 10px !important;white-space:nowrap !important;
+    word-break:keep-all !important;overflow-wrap:normal !important;writing-mode:horizontal-tb !important;
+    text-align:center !important;line-height:1.25 !important
+}
+.pbr-note{margin:.75em 0;padding:.6em;border:1px solid var(--SmartThemeBorderColor,#777);border-radius:.4em;overflow-wrap:anywhere}
+.pbr-warning{display:block;opacity:.8;line-height:1.45}
+@media (max-width:520px){
+    .pbr-pools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:6px !important}
+    .pbr-pool-card{padding:5px !important}
+    .pbr-pool-heading{font-size:.92em !important;gap:5px !important}
+    .pbr-pool-card textarea{min-height:190px !important;font-size:.9em !important}
+}

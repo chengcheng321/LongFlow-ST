@@ -1,0 +1,48 @@
+<div id="plot-branch-randomizer-settings" class="inline-drawer">
+    <div class="inline-drawer-toggle inline-drawer-header">
+        <b>剧情分支随机注入（双剧情池）</b>
+        <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+    </div>
+    <div class="inline-drawer-content">
+        <label class="checkbox_label" for="pbr-enabled"><input id="pbr-enabled" type="checkbox" /><span>启用插件</span></label>
+        <label class="checkbox_label" for="pbr-regenerate"><input id="pbr-regenerate" type="checkbox" /><span>点击「重新生成」时注入</span></label>
+        <label class="checkbox_label" for="pbr-swipe"><input id="pbr-swipe" type="checkbox" /><span>生成新的 Swipe 候选时注入</span></label>
+        <label class="checkbox_label" for="pbr-avoid-repeat"><input id="pbr-avoid-repeat" type="checkbox" /><span>同一侧尽量避免连续两次抽到同一条</span></label>
+
+        <div class="pbr-field">
+            <label for="pbr-depth">临时提示注入深度</label>
+            <input id="pbr-depth" class="text_pole" type="number" min="0" max="20" value="0" />
+            <small>0 表示放在聊天上下文末尾附近；数值越大，注入位置越靠前。</small>
+        </div>
+
+        <div class="pbr-pools">
+            <section class="pbr-pool-card">
+                <label class="checkbox_label pbr-pool-heading" for="pbr-left-enabled">
+                    <input id="pbr-left-enabled" type="checkbox" />
+                    <b>左侧剧情池</b>
+                </label>
+                <textarea id="pbr-left-pool" class="text_pole textarea_compact" rows="16" placeholder="在这里填写左侧剧情随机池……&#10;&#10;支持 {{random::方向一::方向二}} 格式。"></textarea>
+            </section>
+
+            <section class="pbr-pool-card">
+                <label class="checkbox_label pbr-pool-heading" for="pbr-right-enabled">
+                    <input id="pbr-right-enabled" type="checkbox" />
+                    <b>右侧剧情池</b>
+                </label>
+                <textarea id="pbr-right-pool" class="text_pole textarea_compact" rows="16" placeholder="在这里填写右侧剧情随机池……&#10;&#10;支持 {{random::方向一::方向二}} 格式。"></textarea>
+            </section>
+        </div>
+
+        <small class="pbr-hint">勾选左侧，只注入左侧剧情；勾选右侧，只注入右侧剧情。两个都勾选时，两侧各抽取一条并同时注入！都不勾选则不注入。编辑后点击保存设置。</small>
+
+        <div class="pbr-actions">
+            <div id="pbr-save" class="menu_button">保存设置</div>
+        </div>
+
+        <div class="pbr-note"><b>当前状态：</b><span id="pbr-last-status">插件正在初始化……</span></div>
+        <small class="pbr-warning">
+            普通发送消息和继续生成不会注入；只有重新生成或请求新的 Swipe 候选时才触发。
+            查看已经生成的旧 Swipe 不会触发。群聊重新生成可能使用不同触发类型，本版主要针对单人聊天。
+        </small>
+    </div>
+</div>
