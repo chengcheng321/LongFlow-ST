@@ -86,7 +86,7 @@ function parsePool(raw) {
 }
 
 function updateStatus(message) {
-    const node = document.getElementById('pbr-last_status');
+    const node = document.getElementById('pbr-last-status');
     if (node) node.textContent = message;
 }
 
@@ -150,7 +150,7 @@ globalThis.plotBranchRandomizerInterceptor = async function(chat, contextSize, a
     const trigger = String(type ?? '').toLowerCase();
     const isRegenerate = trigger === 'regenerate' && settings.onRegenerate;
     const isSwipe = trigger === 'swipe' && settings.onSwipe;
-    if (!isRegenerate && !isSwipe)) return;
+    if (!isRegenerate && !isSwipe) return;
 
     const selectedChoices = [];
     const missing = [];
@@ -159,11 +159,11 @@ globalThis.plotBranchRandomizerInterceptor = async function(chat, contextSize, a
         const options = parsePool(settings.leftPool);
         if (options.length) {
             selectedChoices.push({
-                label: '嗦侧剧情',
+                label: '左侧剧情',
                 choice: chooseOption(options, settings.avoidRepeat, 'left')
             });
         } else {
-            missing.push('姖接侧');
+            missing.push('左侧');
         }
     }
 
@@ -171,18 +171,18 @@ globalThis.plotBranchRandomizerInterceptor = async function(chat, contextSize, a
         const options = parsePool(settings.rightPool);
         if (options.length) {
             selectedChoices.push({
-                label: '侧剧情',
+                label: '右侧剧情',
                 choice: chooseOption(options, settings.avoidRepeat, 'right')
             });
         } else {
-            missing.push('二侧');
+            missing.push('右侧');
         }
     }
 
     if (!selectedChoices.length) {
         updateStatus(missing.length
-            ? `${missing.join('“')}]... yi result no configured, skip this generation.`
-            : '嗦侧剧情池小了当前没有勾选任何剧情池。';
+            ? `${missing.join('、')}剧情池为空，已跳过本次注入。`
+            : '当前没有勾选任何剧情池。');
         return;
     }
 
